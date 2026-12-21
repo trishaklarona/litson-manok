@@ -169,22 +169,9 @@ GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO litson_owner_role, lits
 GRANT SELECT, INSERT, UPDATE, DELETE ON login_activity TO litson_owner_role;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO litson_owner_role, litson_staff_role;
 
+
 -- ---------------------------------------------------------------------
--- 8. ROW-LEVEL SECURITY (Dec 22, 2026)
---    Owner role sees all branches; staff role sees only the branch in app.branch_id.
---    The app's login (table owner / postgres) is not affected by RLS.
+-- 8. Staff must not read supplier costs or the access log
+--    (section 3 grants SELECT on every table that exists when it runs)
 -- ---------------------------------------------------------------------
-DO $$
-DECLARE t TEXT;
-BEGIN
-    FOREACH t IN ARRAY ARRAY['inventory', 'production', 'deliveries', 'inventory_requests'] LOOP
-        EXECUTE format('ALTER TABLE %I ENABLE ROW LEVEL SECURITY', t);
-        EXECUTE format('DROP POLICY IF EXISTS owner_all_branches ON %I', t);
-        EXECUTE format('CREATE POLICY owner_all_branches ON %I FOR ALL TO litson_owner_role USING (true) WITH CHECK (true)', t);
-        EXECUTE format('DROP POLICY IF EXISTS staff_own_branch ON %I', t);
-        EXECUTE format('CREATE POLICY staff_own_branch ON %I FOR ALL TO litson_staff_role
-                        USING (branch_id = NULLIF(current_setting(''app.branch_id'', true), '''')::int)
-                        WITH CHECK (branch_id = NULLIF(current_setting(''app.branch_id'', true), '''')::int)', t);
-    END LOOP;
-END
-$$;
+REVOKE SELECT ON commissary_purchases, login_activity FROM litson_staff_role;
