@@ -1,0 +1,822 @@
+/* ==========================================================================
+   Marinduqueño's Litson Manok — theme
+   Colors come from the real stalls: yellow signboard, brand green, flame orange.
+   Type: Bitter (slab, like painted price boards) for headings and numbers,
+         DM Sans for everything else. Both bundled in /fonts (SIL Open Font License).
+   ========================================================================== */
+
+@font-face {
+    font-family: 'Bitter';
+    src: url('../fonts/Bitter-Variable.ttf') format('truetype');
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'DM Sans';
+    src: url('../fonts/DMSans-Variable.ttf') format('truetype');
+    font-weight: 100 1000;
+    font-display: swap;
+}
+
+:root {
+    --sign: #F7D51D;        /* signboard yellow */
+    --sign-soft: #FFF4B8;
+    --green: #2BA84A;       /* brand green */
+    --green-strong: #1F8A3A;
+    --leaf: #0E4A25;        /* deep leaf green: text and dark surfaces */
+    --flame: #EE6A1F;       /* flame orange: urgent only */
+    --flame-soft: #FDE6D8;
+    --paper: #F3F6EE;       /* page background */
+    --login-card-opacity: .78;   /* login card: 1 = solid, .75 = 75% solid (keep it .75 or higher so it stays readable) */
+    --card: #FFFFFF;
+    --line: #DCE4D5;
+    --ink: #1D2B21;
+    --muted: #5E6E62;
+    --ok-soft: #E2F3E6;
+    --warn: #B7791F;
+    --warn-soft: #FDF1CF;
+    --danger: #C23A22;
+    --danger-soft: #FBE3DD;
+
+    --display: 'Bitter', Georgia, serif;
+    --body: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+
+    /* Bootstrap hooks */
+    --bs-body-font-family: var(--body);
+    --bs-body-color: var(--ink);
+    --bs-body-bg: var(--paper);
+    --bs-link-color: var(--green-strong);
+    --bs-link-color-rgb: 31, 138, 58;
+    --bs-link-hover-color: var(--leaf);
+    --bs-link-hover-color-rgb: 14, 74, 37;
+    --bs-border-color: var(--line);
+    --bs-success-rgb: 43, 168, 74;
+    --bs-danger-rgb: 194, 58, 34;
+    --bs-warning-rgb: 247, 213, 29;
+    --bs-info-rgb: 120, 190, 220;
+    --bs-focus-ring-color: rgba(43, 168, 74, .35);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: var(--body);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, .page-title, .display {
+    font-family: var(--display);
+    color: var(--leaf);
+    letter-spacing: -0.01em;
+}
+
+a { color: var(--green-strong); }
+a:hover { color: var(--leaf); }
+
+:focus-visible {
+    outline: 3px solid var(--sign);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.num, .kpi .value, td, .money { font-variant-numeric: tabular-nums; }
+
+/* --- Top bar --- */
+.navbar {
+    background: var(--green);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    padding: 10px 32px;
+    border-bottom: 6px solid var(--sign);   /* the yellow edge of the signboard */
+}
+
+.header-logo { height: 54px; width: auto; display: block; }
+
+.nav-links {
+    margin-left: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: .95rem;
+    padding: 7px 14px;
+    border-radius: 999px;
+    transition: background-color .15s;
+}
+
+.nav-links a:hover { background: rgba(255, 255, 255, .16); color: #fff; }
+.nav-links a.active { background: var(--leaf); color: #fff; }
+
+.nav-count {
+    display: inline-block;
+    min-width: 20px;
+    padding: 0 6px;
+    margin-left: 4px;
+    border-radius: 999px;
+    background: var(--flame);
+    color: #fff;
+    font-size: .75rem;
+    font-weight: 700;
+    line-height: 20px;
+    text-align: center;
+}
+
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 12px;
+    padding-left: 16px;
+    border-left: 1px solid rgba(255, 255, 255, .35);
+    color: #fff;
+    font-size: .9rem;
+    line-height: 1.2;
+}
+
+.nav-user small { display: block; opacity: .8; font-size: .78rem; }
+
+.btn-logout {
+    background: transparent;
+    color: #fff;
+    border: 1.5px solid rgba(255, 255, 255, .7);
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.btn-logout:hover { background: #fff; color: var(--leaf); }
+
+/* --- Page shell --- */
+.page { padding-top: 28px; padding-bottom: 64px; }
+
+.page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.page-title { font-size: 2rem; font-weight: 800; margin: 0; line-height: 1.15; }
+.page-sub { color: var(--muted); margin: 4px 0 0; }
+
+/* --- Buttons --- */
+.btn { border-radius: 8px; font-weight: 600; }
+
+.btn-green, .btn-primary-brand {
+    background: var(--green);
+    color: #fff;
+    border: none;
+}
+.btn-green:hover, .btn-green:focus { background: var(--leaf); color: #fff; }
+
+.btn-red { background: var(--danger); color: #fff; border: none; }
+.btn-red:hover { background: #962b18; color: #fff; }
+
+.btn-flame { background: var(--flame); color: #fff; border: none; }
+.btn-flame:hover { background: #c9530f; color: #fff; }
+
+.btn-ghost {
+    background: transparent;
+    color: var(--leaf);
+    border: 1.5px solid var(--line);
+}
+.btn-ghost:hover { background: #fff; border-color: var(--green); color: var(--leaf); }
+
+/* --- Cards --- */
+.custom-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    margin-bottom: 1.5rem;
+    box-shadow: none;
+    overflow: hidden;
+}
+
+.custom-header {
+    background: var(--card);
+    color: var(--leaf);
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.08rem;
+    border-bottom: 1px solid var(--line);
+    padding: 14px 20px;
+}
+
+.custom-header small, .custom-header .text-muted { font-family: var(--body); font-size: .85rem; }
+
+.card-footer { background: #FAFBF7; border-top: 1px solid var(--line); }
+
+/* Analytics layer tag (descriptive / diagnostic / predictive / prescriptive) */
+.layer {
+    display: inline-block;
+    font-family: var(--body);
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--paper) !important;
+    color: var(--muted) !important;
+    border: 1px solid var(--line);
+    vertical-align: middle;
+}
+
+/* --- KPI tiles --- */
+.kpi {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 18px;
+    height: 100%;
+    position: relative;
+}
+
+.kpi .label { color: var(--muted); font-size: .85rem; font-weight: 600; }
+.kpi .value {
+    font-family: var(--display);
+    color: var(--leaf);
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.15;
+    margin: 2px 0;
+}
+.kpi small { color: var(--muted); }
+.kpi.danger { background: var(--danger-soft); border-color: #F1C2B6; }
+.kpi.danger .value { color: var(--danger); }
+.kpi.warn { background: var(--warn-soft); border-color: #F2DB97; }
+.kpi.warn .value { color: var(--warn); }
+
+/* --- Tables --- */
+.records-table { font-size: .92rem; margin: 0; }
+.records-table thead th {
+    background: #FAFBF7 !important;
+    color: var(--muted);
+    font-weight: 600;
+    font-size: .82rem;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+}
+.records-table td, .records-table th { vertical-align: middle; padding-top: .6rem; padding-bottom: .6rem; }
+.records-table tbody tr:hover > * { background: #F7FAF3; }
+.table-light { --bs-table-bg: #FAFBF7; }
+
+/* --- Badges --- */
+.badge { font-weight: 600; border-radius: 999px; padding: .38em .75em; }
+.badge-green, .badge.bg-success { background: var(--ok-soft) !important; color: var(--green-strong) !important; }
+.badge-red, .badge.bg-danger { background: var(--danger-soft) !important; color: var(--danger) !important; }
+.badge.bg-warning { background: var(--warn-soft) !important; color: #8A5A0B !important; }
+.badge.bg-info { background: #DDF0F7 !important; color: #1F6680 !important; }
+.badge.bg-secondary { background: var(--paper) !important; color: var(--muted) !important; }
+
+/* --- Alerts --- */
+.alert { border-radius: 10px; border-width: 1px; }
+.alert-success { background: var(--ok-soft); border-color: #BFE3C8; color: var(--leaf); }
+.alert-danger { background: var(--danger-soft); border-color: #F1C2B6; color: #8E2814; }
+.alert-warning { background: var(--warn-soft); border-color: #F2DB97; color: #7A4F09; }
+.alert-info { background: #E6F4F8; border-color: #C3E2EC; color: #1F5466; }
+.alert-light { background: #fff; border-color: var(--line); color: var(--ink); }
+
+/* --- Recommended actions list --- */
+.rec-list { list-style: none; margin: 0; padding: 0; }
+.rec-list li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--line);
+}
+.rec-list li:last-child { border-bottom: none; }
+.rec-dot { flex: 0 0 10px; height: 10px; margin-top: 6px; border-radius: 50%; }
+.rec-danger .rec-dot { background: var(--danger); }
+.rec-warning .rec-dot { background: var(--sign); box-shadow: 0 0 0 1px #D9B70A; }
+.rec-info .rec-dot { background: #5AAFC9; }
+.rec-success .rec-dot { background: var(--green); }
+.rec-danger { background: #FFF8F6; }
+
+/* --- Forms --- */
+.form-control, .form-select { border-radius: 8px; border-color: #CBD6C4; }
+.form-control:focus, .form-select:focus { border-color: var(--green); box-shadow: 0 0 0 .2rem rgba(43, 168, 74, .2); }
+.form-label.small { color: var(--muted); font-weight: 600; }
+
+/* --- Tabs (branch page) --- */
+.nav-tabs { border-bottom: 1px solid var(--line); gap: 4px; }
+.nav-tabs .nav-link {
+    color: var(--muted);
+    font-weight: 600;
+    border: none;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    padding: 10px 16px;
+}
+.nav-tabs .nav-link:hover { color: var(--leaf); border-bottom-color: var(--line); }
+.nav-tabs .nav-link.active { color: var(--leaf); background: transparent; border-bottom-color: var(--green); }
+
+.chart-box { position: relative; height: 300px; }
+
+/* --- Signboard: the dashboard hero (the one loud thing) --- */
+.signboard {
+    position: relative;
+    background: var(--sign);
+    border-radius: 18px;
+    overflow: hidden;
+    color: var(--leaf);
+    margin-bottom: 36px;
+}
+
+.signboard-body { padding: 30px 36px 26px; position: relative; overflow: hidden; }
+
+.signboard-date { font-weight: 600; font-size: .95rem; opacity: .8; margin: 0; }
+
+.signboard h1 {
+    font-size: clamp(2rem, 4.2vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.05;
+    margin: 4px 0 6px;
+}
+
+.signboard-lead { max-width: 58ch; margin: 0 0 22px; font-size: 1.02rem; }
+
+/* The flame from the logo, drawn as a big watermark on the right */
+.signboard-flame {
+    position: absolute;
+    right: 10px;
+    bottom: -70px;
+    width: 230px;
+    height: 280px;
+    opacity: .95;
+    pointer-events: none;
+}
+
+.sign-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 880px;
+    position: relative;
+}
+
+.sign-stat {
+    background: rgba(255, 255, 255, .55);
+    border-radius: 12px;
+    padding: 12px 16px;
+    text-decoration: none;
+    color: var(--leaf);
+}
+
+a.sign-stat:hover { background: #fff; color: var(--leaf); }
+
+.sign-stat .n {
+    font-family: var(--display);
+    font-size: 1.9rem;
+    font-weight: 800;
+    line-height: 1.1;
+    display: block;
+}
+
+.sign-stat .t { font-size: .85rem; font-weight: 600; }
+.sign-stat.alert-stat { background: var(--flame); color: #fff; }
+.sign-stat.alert-stat .t { color: #fff; }
+/* Orange (needs attention) tiles stay orange on hover, a shade darker; the white hover is for normal tiles only */
+a.sign-stat.alert-stat:hover { background: #D4560F; color: #fff; }
+
+.signboard-band {
+    background: var(--green);
+    color: #fff;
+    padding: 10px 36px;
+    font-weight: 600;
+    font-size: .92rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+}
+
+.signboard-band span { opacity: .95; }
+
+/* --- Branch cards --- */
+.section-title { font-size: 1.5rem; font-weight: 800; margin: 0 0 14px; }
+
+.branch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));   /* auto-fit: the cards stretch to the full width */
+    gap: 20px;
+}
+/* A staff account sees only its own branch: keep that one card at a normal size */
+.branch-grid:has(> .branch-card:only-child) { grid-template-columns: minmax(300px, 420px); }
+
+.branch-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.branch-photo { position: relative; height: 200px; background: var(--leaf); }
+.branch-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.branch-no {
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    background: var(--sign);
+    color: var(--leaf);
+    font-family: var(--display);
+    font-weight: 800;
+    border-radius: 8px;
+    padding: 2px 10px;
+    font-size: .9rem;
+}
+
+.branch-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.branch-body h3 { font-size: 1.3rem; font-weight: 800; margin: 0; }
+.branch-body p { color: var(--muted); margin: 0; font-size: .92rem; }
+
+.branch-figures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.branch-figures div { background: var(--paper); border-radius: 10px; padding: 8px 10px; }
+.branch-figures .n { font-family: var(--display); font-weight: 800; font-size: 1.35rem; color: var(--leaf); display: block; line-height: 1.1; }
+.branch-figures .t { font-size: .78rem; color: var(--muted); font-weight: 600; }
+
+.status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .86rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    align-self: flex-start;
+}
+.status-chip::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.status-success { background: var(--ok-soft); color: var(--green-strong); }
+.status-warning { background: var(--warn-soft); color: #8A5A0B; }
+.status-danger { background: var(--danger-soft); color: var(--danger); }
+
+.branch-body .btn { margin-top: auto; }
+
+/* --- Login / register --- */
+.auth {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--sign);            /* fallback */
+    /* the yellow runs under both sides and gets darker towards the login card */
+    background: linear-gradient(90deg, var(--sign) 0%, var(--sign) 38%, #EDB51A 72%, #D9930F 100%);
+    color: var(--leaf);
+}
+.auth-body {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);   /* slogan about 60%, login about 40% */
+}
+
+.auth-sign {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.auth-logo-band { background: var(--green); padding: 22px 40px; border-bottom: 6px solid var(--leaf); }
+.auth-logo-band img { height: 66px; width: auto; display: block; }
+
+.auth-copy { padding: 14vh 56px 40px; position: relative; z-index: 1; }
+.auth-copy .tagline { font-family: var(--display); font-weight: 900; font-size: clamp(3.4rem, 7.5vw, 7.5rem); line-height: .95; margin: 0 0 24px; }
+.auth-copy p { max-width: 34ch; font-size: clamp(1.15rem, 1.7vw, 1.6rem); line-height: 1.4; margin: 0; }
+
+.auth-branches { margin-top: auto; padding: 0 56px 12vh; display: flex; flex-wrap: wrap; gap: 15px; position: relative; z-index: 1; }
+.auth-branches span { background: rgba(255, 255, 255, .6); border-radius: 999px; padding: 9px 22px; font-weight: 700; font-size: 1.1rem; }
+
+.auth-flame { position: absolute; left: 44%; bottom: -60px; width: 440px; height: 530px; opacity: .45; z-index: 0; pointer-events: none; }
+
+.auth-form { display: flex; align-items: center; justify-content: center; padding: 40px 48px 40px 24px; position: relative; z-index: 1; }
+/* The form sits on a card so it doesn't float in empty space */
+.auth-form-inner {
+    width: 100%; max-width: 440px;
+    background: rgba(255, 255, 255, var(--login-card-opacity));   /* the yellow shows through a little */
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, .55);
+    border-top: 6px solid var(--green);
+    border-radius: 18px;
+    padding: 40px 38px 32px;
+    box-shadow: 0 18px 40px rgba(16, 61, 31, .10), 0 2px 6px rgba(16, 61, 31, .06);
+}
+.auth-form h2 { font-size: 2.1rem; font-weight: 800; margin: 0 0 4px; }
+.auth-form .form-control { padding: 11px 14px; }
+.auth-form .sub { color: var(--muted); margin: 0 0 24px; }
+.auth-form .btn-green { padding: 11px; font-size: 1rem; }
+
+/* --- Misc --- */
+.info-strip { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
+.info-strip .lbl { color: var(--muted); font-size: .82rem; font-weight: 600; }
+.info-strip .val { color: var(--leaf); font-family: var(--display); font-weight: 800; font-size: 1.25rem; }
+
+@media (max-width: 991px) {
+    .sign-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .signboard-flame { opacity: .35; }
+    .auth-body { grid-template-columns: 1fr; }
+    .auth-flame { display: none; }
+    .auth-copy { padding: 28px 24px; }
+    .auth-branches { padding: 0 24px 24px; margin-top: 0; }
+    .auth-branches { gap: 8px; }
+    .auth-branches span { padding: 6px 15px; font-size: .95rem; }
+    .auth-form { padding: 4px 16px 32px; }
+    .auth-form-inner { padding: 28px 22px 24px; box-shadow: 0 8px 20px rgba(16, 61, 31, .08); }
+}
+
+@media (max-width: 768px) {
+    .navbar { padding: 10px 16px; }
+    .header-logo { height: 42px; }
+    .nav-links { margin-left: 0; width: 100%; }
+    .nav-links a { padding: 6px 10px; font-size: .88rem; }
+    .nav-user { margin-left: auto; }
+    .signboard-body { padding: 22px 20px; }
+    .signboard-band { padding: 10px 20px; }
+    .page-title { font-size: 1.6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+}
+
+@media print {
+    .navbar, form, .no-print { display: none !important; }
+    body { background: #fff; }
+}
+
+/* Day picker on the delivery schedule */
+.btn-outline-success {
+    --bs-btn-color: var(--green-strong);
+    --bs-btn-border-color: #CBD6C4;
+    --bs-btn-hover-bg: var(--ok-soft);
+    --bs-btn-hover-color: var(--leaf);
+    --bs-btn-hover-border-color: var(--green);
+    --bs-btn-active-bg: var(--green);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-border-color: var(--green);
+}
+
+/* Name in the navbar links to "My password" */
+.nav-user .nav-me { padding: 4px 10px; border-radius: 10px; line-height: 1.2; }
+.nav-user .nav-me small { display: block; opacity: .8; font-size: .75rem; font-weight: 500; }
+
+/* Owner-only controls inside tables */
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: '▸ '; }
+details[open] > summary::before { content: '▾ '; }
+.row-loss > * { background: #FFF8F6 !important; }
+
+/* --- Live clock: a slim yellow strip under the navbar on every page, and on the login page --- */
+.navbar { border-bottom: none; }
+.clock-strip {
+    background: var(--sign);
+    color: var(--leaf);
+    padding: 4px 32px;
+    display: flex;
+    justify-content: flex-end;
+    border-bottom: 1px solid #E2C10F;
+}
+.live-clock { display: flex; flex-direction: column; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.live-clock .clock-time { font-family: var(--display); font-weight: 800; white-space: nowrap; }
+.live-clock .clock-date { font-weight: 600; white-space: nowrap; }
+.strip-clock { flex-direction: row-reverse; align-items: baseline; gap: 10px; }
+.strip-clock .clock-time { font-size: 1rem; }
+.strip-clock .clock-date { font-size: .85rem; opacity: .85; }
+.auth-logo-band { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.auth-clock { text-align: right; color: #fff; }
+.auth-clock .clock-time { font-size: 1.5rem; }
+.auth-clock .clock-date { font-size: .8rem; opacity: .9; }
+@media (max-width: 768px) {
+    .clock-strip { padding: 4px 16px; }
+}
+@media print {
+    .live-clock, .clock-strip { display: none !important; }
+}
+
+/* --- Staff page tabs and access log --- */
+.log-table td { white-space: nowrap; }
+.log-table td.wrap { white-space: normal; min-width: 220px; }
+.deleted-row > * { background: #FAFAF7 !important; color: var(--muted); }
+.pagination { --bs-pagination-color: var(--green-strong); --bs-pagination-active-bg: var(--green); --bs-pagination-active-border-color: var(--green);
+              --bs-pagination-hover-color: var(--leaf); --bs-pagination-focus-color: var(--leaf); margin: 0; }
+
+/* ==========================================================================
+   Light / dark switch (sun and moon; the knob slides to the one you click)
+   ========================================================================== */
+.theme-switch {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: 68px;
+    height: 32px;
+    padding: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .16);
+    border: 1.5px solid rgba(255, 255, 255, .6);
+}
+.theme-knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: calc(50% - 3px);
+    height: calc(100% - 6px);
+    border-radius: 999px;
+    background: var(--sign);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+    transition: transform .28s cubic-bezier(.4, 0, .2, 1), background-color .28s;
+    pointer-events: none;           /* clicks go to the sun / moon button under it */
+}
+.theme-opt {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: rgba(255, 255, 255, .9);
+    cursor: pointer;
+    transition: color .28s;
+}
+.theme-opt svg { width: 16px; height: 16px; }
+.theme-opt:focus-visible { outline: 2px solid var(--sign); outline-offset: 1px; }
+.theme-opt-sun[aria-pressed="true"] { color: #0E4A25; }
+html[data-theme="dark"] .theme-knob { transform: translateX(100%); background: #0B2414; }
+html[data-theme="dark"] .theme-opt-moon { color: var(--sign); }
+.auth-band-right { display: flex; align-items: center; gap: 16px; }
+
+/* ==========================================================================
+   Dark mode
+   Same brand idea on a dark background: deep green-black page, brand green
+   navbar, yellow for titles and highlights, green for actions, orange for urgent.
+   Screen only: printing always uses the light design.
+   ========================================================================== */
+@media screen {
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --sign: #F7D51D;
+    --sign-soft: #3A3410;
+    --green: #2BA84A;
+    --green-strong: #5FD07E;
+    --leaf: #DCEFE1;            /* text that is dark green in light mode */
+    --flame: #F07A32;
+    --flame-soft: #3D2416;
+    --paper: #0D1510;           /* page background */
+    --card: #142019;
+    --line: #26392C;
+    --ink: #E3ECE5;
+    --muted: #9DB1A2;
+    --ok-soft: #153220;
+    --warn: #F0B94A;
+    --warn-soft: #352B0D;
+    --danger: #FF7D60;
+    --danger-soft: #3A1B15;
+
+    --bs-body-color: var(--ink);
+    --bs-body-bg: var(--paper);
+    --bs-secondary-color: var(--muted);
+    --bs-tertiary-bg: #1A2A1F;
+    --bs-emphasis-color: #F4F8F5;
+    --bs-link-color: #5FD07E;
+    --bs-link-color-rgb: 95, 208, 126;
+    --bs-link-hover-color: #9BE6AF;
+    --bs-link-hover-color-rgb: 155, 230, 175;
+    --bs-border-color: var(--line);
+    --bs-heading-color: var(--leaf);
+}
+html[data-theme="dark"] body { background: var(--paper); color: var(--ink); }
+
+/* Titles in brand yellow */
+html[data-theme="dark"] .page-title,
+html[data-theme="dark"] .section-title,
+html[data-theme="dark"] .auth-form h2 { color: var(--sign); }
+html[data-theme="dark"] .auth-form-inner { background: rgba(20, 27, 22, var(--login-card-opacity)); border-color: rgba(255, 255, 255, .08); box-shadow: 0 18px 40px rgba(0, 0, 0, .45); border-top-color: var(--sign); }
+/* Links already use var(--green-strong), which is a brighter green in dark mode */
+html[data-theme="dark"] .btn-green, html[data-theme="dark"] .btn-red, html[data-theme="dark"] .btn-flame { color: #fff; }
+html[data-theme="dark"] .dropdown-item { color: var(--ink); }
+html[data-theme="dark"] .btn-red { background: #D2442A; }
+html[data-theme="dark"] .btn-red:hover { background: #E85A3D; }
+
+/* Navbar: brand green, a shade deeper; yellow clock strip stays */
+html[data-theme="dark"] .navbar { background: #17652F; }
+html[data-theme="dark"] .nav-links a { color: #fff; }
+html[data-theme="dark"] .nav-links a.active { background: #0B2414; color: var(--sign); }
+html[data-theme="dark"] .btn-logout:hover { background: #fff; color: #0E4A25; }
+html[data-theme="dark"] .clock-strip { background: #E3C418; color: #0E3A1D; border-bottom-color: #B89D0C; }
+
+/* Buttons */
+html[data-theme="dark"] .btn-green:hover, html[data-theme="dark"] .btn-green:focus { background: #1F8A3A; color: #fff; }
+html[data-theme="dark"] .btn-ghost { color: var(--leaf); border-color: #34493A; }
+html[data-theme="dark"] .btn-ghost:hover { background: #1C2E22; border-color: var(--green); color: var(--sign); }
+html[data-theme="dark"] .btn-outline-success { --bs-btn-color: var(--green-strong); --bs-btn-border-color: #34493A; --bs-btn-hover-bg: var(--ok-soft); --bs-btn-hover-color: #fff; }
+
+/* Cards, tables, forms */
+html[data-theme="dark"] .card-footer { background: #111C15; }
+html[data-theme="dark"] .table { --bs-table-bg: transparent; --bs-table-color: var(--ink); --bs-table-border-color: var(--line); --bs-table-hover-bg: #1A2B20; --bs-table-hover-color: var(--ink); }
+html[data-theme="dark"] .table-light { --bs-table-bg: #18271D; --bs-table-color: var(--muted); --bs-table-border-color: var(--line); }
+html[data-theme="dark"] .records-table thead th { background: #18271D !important; }
+html[data-theme="dark"] .records-table tbody tr:hover > * { background: #1A2B20; }
+html[data-theme="dark"] .form-control, html[data-theme="dark"] .form-select { background-color: #0F1913; border-color: #34493A; color: var(--ink); }
+html[data-theme="dark"] .form-control::placeholder { color: #6F8574; }
+html[data-theme="dark"] .form-control:disabled { background-color: #18241C; }
+html[data-theme="dark"] .dropdown-menu { --bs-dropdown-bg: #182820; --bs-dropdown-link-color: var(--ink); --bs-dropdown-link-hover-bg: #22382A; --bs-dropdown-border-color: var(--line); }
+html[data-theme="dark"] code { color: #FFB38A; }
+
+/* KPI tiles, badges, alerts */
+html[data-theme="dark"] .kpi.danger { border-color: #5C2B21; }
+html[data-theme="dark"] .kpi.warn { border-color: #5B4A15; }
+html[data-theme="dark"] .badge.bg-warning { color: #F6CF5A !important; }
+html[data-theme="dark"] .badge.bg-info { background: #123039 !important; color: #8ED3EA !important; }
+html[data-theme="dark"] .badge.bg-secondary { background: #1D2D22 !important; }
+html[data-theme="dark"] .alert-success { border-color: #285A35; color: #BFF0CC; }
+html[data-theme="dark"] .alert-danger { border-color: #5C2B21; color: #FFB6A4; }
+html[data-theme="dark"] .alert-warning { border-color: #5B4A15; color: #F6D77A; }
+html[data-theme="dark"] .alert-info { background: #10262E; border-color: #1E4452; color: #A8DCEC; }
+html[data-theme="dark"] .alert-light { background: var(--card); }
+html[data-theme="dark"] .bg-warning-subtle { background-color: #352B0D !important; color: #F6D77A; }
+html[data-theme="dark"] .status-warning, html[data-theme="dark"] .cell-Low { color: #F6CF5A !important; }
+html[data-theme="dark"] .rec-danger, html[data-theme="dark"] .row-loss > * { background: #231512 !important; }
+html[data-theme="dark"] .deleted-row > * { background: #111A14 !important; }
+html[data-theme="dark"] .text-danger { color: #FF8C72 !important; }
+html[data-theme="dark"] .text-success { color: #5FD07E !important; }
+html[data-theme="dark"] .text-warning { color: #F6CF5A !important; }
+
+/* Dashboard signboard: dark mustard board with yellow lettering, flame stays orange */
+html[data-theme="dark"] .signboard { background: #2A260C; color: #F4EFCF; box-shadow: inset 0 0 0 2px #5A4F12; }
+html[data-theme="dark"] .signboard h1 { color: var(--sign); }
+html[data-theme="dark"] .sign-stat { background: rgba(255, 255, 255, .06); color: #F4EFCF; }
+html[data-theme="dark"] a.sign-stat:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+html[data-theme="dark"] .sign-stat .n { color: var(--sign); }
+html[data-theme="dark"] .sign-stat.alert-stat { background: var(--flame); color: #fff; }
+html[data-theme="dark"] .sign-stat.alert-stat .n, html[data-theme="dark"] .sign-stat.alert-stat .t { color: #fff; }
+html[data-theme="dark"] a.sign-stat.alert-stat:hover { background: #FF8F4D; color: #fff; }
+html[data-theme="dark"] .signboard-band { background: #17652F; }
+html[data-theme="dark"] .branch-no { color: #0E4A25; }
+html[data-theme="dark"] .branch-card { background: var(--card); }
+html[data-theme="dark"] .branch-figures .n { color: var(--sign); }
+
+/* Login page */
+html[data-theme="dark"] .auth { background: linear-gradient(90deg, #1F1C09 0%, #1F1C09 38%, #17140A 72%, #0F0D06 100%); color: #F4EFCF; }
+html[data-theme="dark"] .auth-copy .tagline { color: var(--sign); }
+html[data-theme="dark"] .auth-logo-band { background: #17652F; border-bottom-color: #0B2414; }
+html[data-theme="dark"] .auth-branches span { background: rgba(255, 255, 255, .08); color: #F4EFCF; }
+html[data-theme="dark"] .auth-flame { opacity: .35; }
+
+/* Branch page info strip numbers in yellow */
+html[data-theme="dark"] .info-strip .val, html[data-theme="dark"] .kpi .value { color: var(--sign); }
+html[data-theme="dark"] .kpi.danger .value { color: var(--danger); }
+html[data-theme="dark"] .kpi.warn .value { color: var(--warn); }
+}
+
+/* --- Show / hide password (eye button inside every password box) --- */
+.pw-wrap { position: relative; display: block; flex: 1 1 auto; min-width: 0; }
+.pw-wrap > input { padding-right: 46px !important; }
+.pw-toggle {
+    position: absolute; top: 50%; right: 6px; transform: translateY(-50%);
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; padding: 0;
+    border: 0; border-radius: 8px; background: transparent;
+    color: var(--muted); cursor: pointer;
+}
+.pw-toggle:hover { color: var(--leaf); background: rgba(16, 61, 31, .07); }
+.pw-toggle:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
+.pw-sm > input { padding-right: 36px !important; }
+.pw-sm .pw-toggle { width: 28px; height: 28px; right: 3px; }
+.pw-sm .pw-toggle svg { width: 16px; height: 16px; }
+html[data-theme="dark"] .pw-toggle { color: #B9C4B4; }
+html[data-theme="dark"] .pw-toggle:hover { color: var(--sign); background: rgba(255, 255, 255, .08); }
+/* Edge has its own eye button; hide it so there aren't two */
+input[type="password"]::-ms-reveal, input[type="password"]::-ms-clear { display: none; }
+
+/* --- Language switch (EN | TL) --- */
+.lang-switch { display: inline-flex; border: 1.5px solid rgba(255, 255, 255, .55); border-radius: 999px; padding: 2px; gap: 2px; background: rgba(0, 0, 0, .08); }
+.lang-switch a { color: #fff; text-decoration: none; font-weight: 700; font-size: .8rem; letter-spacing: .03em; padding: 4px 10px; border-radius: 999px; line-height: 1.2; }
+.lang-switch a:hover { background: rgba(255, 255, 255, .18); color: #fff; }
+.lang-switch a.on { background: var(--sign); color: var(--leaf); }
+.lang-switch a:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+html[data-theme="dark"] .lang-switch a.on { color: #1F1C09; }

@@ -1,0 +1,220 @@
+erDiagram
+    %% Laravel ERD Diagram
+
+    User {
+        bigint id PK
+        string name
+        string username
+        string password
+        string role
+        string branch_id FK
+        string is_active
+        string last_login_at
+        string last_seen_at
+        string access_reviewed_at
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    StockAdjustment {
+        string branch_id FK
+        string item_name
+        string old_qty
+        string new_qty
+        string reason
+        string adjusted_by FK
+        timestamp adjusted_at
+    }
+
+    Sale {
+        string branch_id FK
+        string sale_date
+        string product
+        string quantity
+        string total_amount
+        string eod_id
+    }
+
+    Production {
+        string branch_id FK
+        string production_date
+        string product
+        string planned_quantity
+        string actual_quantity
+        string recorded_by FK
+        timestamp recorded_at
+        string raw_used
+    }
+
+    Product {
+        string code
+        string product_name
+        decimal chicken_equiv
+        decimal price
+        timestamp updated_at
+        string updated_by
+    }
+
+    PriceHistory {
+        string product_id FK
+        string old_price
+        string new_price
+        string changed_by FK
+        timestamp changed_at
+    }
+
+    Marination {
+        string branch_id
+        date marination_date
+        string chickens
+        string marinade_used
+        decimal unit_cost
+        string recorded_by FK
+        timestamp recorded_at
+    }
+
+    LoginActivity {
+        string user_id FK
+        string username
+        string event
+        string detail
+        string ip
+        string device
+        timestamp created_at
+    }
+
+    InventoryRequest {
+        string branch_id FK
+        string item_name
+        string qty
+        string note
+        string status
+        string requested_by FK
+        timestamp requested_at
+        string reviewed_by FK
+        timestamp reviewed_at
+        string review_note
+    }
+
+    InventoryLog {
+        string branch_id FK
+        string item_name
+        string qty_used
+        string log_date
+        string used_by FK
+        string reason
+        string production_id
+        string delivery_id
+    }
+
+    Inventory {
+        string branch_id FK
+        string item_name
+        string stock_qty
+        string update_date
+        string reorder_level
+        decimal avg_unit_cost
+    }
+
+    EodReport {
+        string branch_id
+        date report_date
+        string whole_sold
+        string half_sold
+        string whole_price
+        string half_price
+        decimal expected_sales
+        string submitted_by FK
+        timestamp submitted_at
+        decimal wasted
+        decimal carried_in
+    }
+
+    DeliverySchedule {
+        string branch_id
+        string day_of_week
+        string delivery_time
+    }
+
+    DeliveryItem {
+        string delivery_id
+        string item_name
+        string qty_sent
+        string qty_received
+    }
+
+    Delivery {
+        string branch_id FK
+        date delivery_date
+        string status
+        string notes
+        string dispatched_by
+        timestamp dispatched_at
+        string received_by FK
+        timestamp received_at
+        string cancelled_by
+        timestamp cancelled_at
+    }
+
+    CommissaryPurchase {
+        date purchase_date
+        string supplier
+        string item_name
+        string qty
+        decimal unit_cost
+        decimal total_cost
+        string notes
+        string recorded_by FK
+        timestamp recorded_at
+    }
+
+    CashReport {
+        string branch_id
+        date report_date
+        decimal cash_on_hand
+        decimal expenses
+        string notes
+        string submitted_by FK
+        timestamp submitted_at
+        decimal opening_cash
+        decimal ewallet_sales
+        decimal discounts
+    }
+
+    Branch {
+        string branch_name
+        string location
+        string description
+        string photo
+        boolean is_commissary
+    }
+
+    User ||--o{ LoginActivity : "has many"
+    User }o--|| Branch : "belongs to"
+    StockAdjustment }o--|| Branch : "belongs to"
+    StockAdjustment }o--|| User : "belongs to"
+    Sale }o--|| Branch : "belongs to"
+    Production }o--|| Branch : "belongs to"
+    Production }o--|| User : "belongs to"
+    PriceHistory }o--|| Product : "belongs to"
+    PriceHistory }o--|| User : "belongs to"
+    Marination }o--|| User : "belongs to"
+    LoginActivity }o--|| User : "belongs to"
+    InventoryRequest }o--|| Branch : "belongs to"
+    InventoryRequest }o--|| User : "belongs to"
+    InventoryRequest }o--|| User : "belongs to"
+    InventoryLog }o--|| Branch : "belongs to"
+    InventoryLog }o--|| User : "belongs to"
+    Inventory }o--|| Branch : "belongs to"
+    EodReport }o--|| User : "belongs to"
+    Delivery ||--o{ DeliveryItem : "has many"
+    Delivery }o--|| Branch : "belongs to"
+    Delivery }o--|| User : "belongs to"
+    CommissaryPurchase }o--|| User : "belongs to"
+    CashReport }o--|| User : "belongs to"
+    Branch ||--o{ Production : "has many"
+    Branch ||--o{ Inventory : "has many"
+    Branch ||--o{ InventoryLog : "has many"
+    Branch ||--o{ DeliverySchedule : "has many"
+    Branch ||--o{ Sale : "has many"
+    Branch ||--o{ User : "has many"
